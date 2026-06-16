@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="ThreadGauge support — how to measure screw threads by photo, plus answers to common questions.">
+<title>ThreadGauge — Support</title>
+<style>
+  :root{
+    --bg:#f7f7f5; --surface:#ffffff; --ink:#18181b; --muted:#5f5f66;
+    --accent:#d9480f; --hairline:#e6e6e3; --tick:#c4c4be;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0a0a0b; --surface:#131316; --ink:#ededf0; --muted:#9a9aa2;
+      --accent:#ff8a1f; --hairline:#26262b; --tick:#3a3a40;
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:17px; line-height:1.65; letter-spacing:-0.003em;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:680px; margin:0 auto; padding:64px 24px 96px}
+  .eyebrow{
+    font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+    font-size:12px; letter-spacing:0.18em; text-transform:uppercase;
+    color:var(--accent); margin:0 0 14px;
+  }
+  h1{font-size:34px; line-height:1.1; font-weight:700; margin:0 0 6px; letter-spacing:-0.02em}
+  h1 .g{color:var(--accent)}
+  .sub{
+    font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+    font-size:13px; color:var(--muted); margin:0;
+  }
+  .scale{
+    height:16px; margin:30px 0 36px; border-bottom:1.5px solid var(--ink);
+    background-repeat:repeat-x; background-position:bottom;
+    background-image:
+      repeating-linear-gradient(90deg,var(--accent),var(--accent) 1px,transparent 1px,transparent 50px),
+      repeating-linear-gradient(90deg,var(--tick),var(--tick) 1px,transparent 1px,transparent 10px);
+    background-size:100% 16px, 100% 9px;
+  }
+  .lede{font-size:19px; color:var(--ink); margin:0 0 8px}
+  h2{font-size:15px; font-weight:650; margin:40px 0 14px; letter-spacing:-0.01em}
+  p{margin:0 0 16px}
+  /* numbered process — order carries real meaning here */
+  ol.steps{list-style:none; counter-reset:s; margin:0 0 8px; padding:0}
+  ol.steps li{
+    counter-increment:s; position:relative; padding:0 0 18px 44px; color:var(--ink);
+  }
+  ol.steps li::before{
+    content:counter(s,decimal-leading-zero);
+    position:absolute; left:0; top:1px;
+    font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+    font-size:13px; color:var(--accent); font-weight:600;
+    border:1px solid color-mix(in srgb,var(--accent) 40%,transparent);
+    border-radius:6px; width:30px; height:26px; display:flex; align-items:center; justify-content:center;
+  }
+  .faq{border-top:1px solid var(--hairline); padding:18px 0 4px}
+  .faq:first-of-type{border-top:none}
+  .q{font-weight:650; margin:0 0 6px}
+  .a{color:var(--muted); margin:0}
+  a{color:var(--accent); text-decoration:none; border-bottom:1px solid color-mix(in srgb,var(--accent) 35%,transparent)}
+  a:hover{border-bottom-color:var(--accent)}
+  a:focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:2px}
+  footer{
+    margin-top:56px; padding-top:20px; border-top:1px solid var(--hairline);
+    font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+    font-size:12px; color:var(--muted);
+    display:flex; gap:16px; flex-wrap:wrap; align-items:center; justify-content:space-between;
+  }
+  footer a{border-bottom:none}
+  @media (max-width:480px){
+    .wrap{padding:48px 20px 72px}
+    h1{font-size:28px}
+    body{font-size:16px}
+  }
+</style>
+</head>
+<body>
+  <main class="wrap">
+    <p class="eyebrow">Support</p>
+    <h1>Thread<span class="g">Gauge</span></h1>
+    <p class="sub">Measure screw threads by photo</p>
+
+    <div class="scale" aria-hidden="true"></div>
+
+    <p class="lede">Everything you need for an accurate thread reading, plus answers to the questions that come up most.</p>
+
+    <h2>Quick start</h2>
+    <ol class="steps">
+      <li>Lay the screw on a plain, matte background next to a reference card — a credit/ID card or a full-size SD card.</li>
+      <li>Capture a photo or pick one from your library, then choose which card you used so the scale is right.</li>
+      <li>Drag the box over the threaded section and tap Measure.</li>
+    </ol>
+
+    <h2>Frequently asked</h2>
+
+    <div class="faq">
+      <p class="q">Which reference cards work?</p>
+      <p class="a">A standard credit or ID card (85.6&nbsp;mm wide) or a full-size SD card (32&nbsp;mm). Pick the matching one in the app — that's what sets the real-world scale.</p>
+    </div>
+
+    <div class="faq">
+      <p class="q">It says "not confident" or shows a look-alike thread.</p>
+      <p class="a">Usually it's lighting, angle, or too small a thread region. Lay the screw flat, fill the box with the threaded part, turn on the torch for even light, and measure again. A few standards are nearly identical in geometry — for example #10-32 and M5 — and the app flags those; confirm them against a physical thread gauge.</p>
+    </div>
+
+    <div class="faq">
+      <p class="q">Does it do both metric and imperial?</p>
+      <p class="a">Yes. ThreadGauge identifies the closest match across metric (M-series) and imperial (UNC/UNF) standards.</p>
+    </div>
+
+    <div class="faq">
+      <p class="q">How does the unlock work?</p>
+      <p class="a">Your first 10 measurements are free. A single one-time purchase unlocks unlimited measurements — no subscription, ever.</p>
+    </div>
+
+    <div class="faq">
+      <p class="q">I unlocked it before, but it's locked again.</p>
+      <p class="a">On a new phone or after reinstalling, open the unlock screen and tap Restore Purchase. Your purchase restores through your Apple ID at no extra charge.</p>
+    </div>
+
+    <div class="faq">
+      <p class="q">Tips for the most accurate reading</p>
+      <p class="a">Keep the screw and card flat in the same plane, use a plain matte background, light it evenly, and avoid glare and hard shadows across the threads.</p>
+    </div>
+
+    <h2>Contact</h2>
+    <p>Still stuck? Email <a href="mailto:imad.jawad@outlook.com">imad.jawad@outlook.com</a> and include the screw type and a photo if you can — it helps a lot.</p>
+
+    <footer>
+      <span>ThreadGauge · Imad Jawad</span>
+      <a href="privacy.html">Privacy →</a>
+    </footer>
+  </main>
+</body>
+</html>
